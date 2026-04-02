@@ -1,0 +1,38 @@
+# ── Web Framework ─────────────────────────────────────────
+fastapi
+uvicorn[standard]
+python-multipart       # file uploads
+
+# ── LLM + RAG ─────────────────────────────────────────────
+langchain
+langchain-openai
+langchain-community
+langchain-chroma
+langchain-ollama        # Ollama provider for LangChain
+openai
+
+# ── Embeddings (local, no API cost) ───────────────────────
+sentence-transformers
+chromadb
+
+# ── Database ──────────────────────────────────────────────
+sqlalchemy
+alembic
+
+# ── Data + Parsing ────────────────────────────────────────
+pydantic
+pydantic-settings
+python-dotenv
+pypdf2                 # PDF resume parsing
+python-docx            # DOCX resume parsing
+
+# ── Frontend ──────────────────────────────────────────────
+streamlit
+requests
+plotly
+pandas
+
+# ── Utilities ─────────────────────────────────────────────
+tenacity               # retry logic
+loguru                 # structured logging
+# faster-whisper==1.0.3       # optional: local voice transcription (WHISPER_PROVIDER=local)

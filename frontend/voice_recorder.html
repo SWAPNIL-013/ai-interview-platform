@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, Arial, sans-serif; }
+  body { background: transparent; padding: 12px; }
+
+  .recorder {
+    border: 1.5px solid #dee2e6;
+    border-radius: 12px;
+    padding: 16px;
+    background: #fff;
+  }
+
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #495057;
+  }
+
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #adb5bd;
+    flex-shrink: 0;
+  }
+  .dot.recording { background: #dc3545; animation: pulse 1s infinite; }
+  .dot.ready     { background: #28a745; }
+  .dot.done      { background: #667eea; }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .timer {
+    font-size: 20px;
+    font-weight: 700;
+    color: #343a40;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .timer.recording { color: #dc3545; }
+
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  button {
+    flex: 1;
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1.5px solid #dee2e6;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #fff;
+    color: #343a40;
+  }
+  button:hover:not(:disabled) { border-color: #667eea; color: #667eea; background: #f0f4ff; }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  #btn-record  { border-color: #dc3545; color: #dc3545; }
+  #btn-record:hover:not(:disabled) { background: #fff5f5; }
+  #btn-record.recording { background: #dc3545; color: #fff; border-color: #dc3545; }
+
+  #btn-send { border-color: #667eea; color: #667eea; }
+  #btn-send:hover:not(:disabled) { background: #f0f4ff; }
+  #btn-send.loading { background: #667eea; color: #fff; }
+
+  .waveform {
+    height: 48px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 8px;
+  }
+
+  .bar {
+    width: 3px;
+    background: #adb5bd;
+    border-radius: 2px;
+    transition: height 0.05s;
+    min-height: 3px;
+  }
+  .bar.active { background: #dc3545; }
+
+  audio {
+    width: 100%;
+    height: 32px;
+    margin-bottom: 10px;
+    display: none;
+  }
+  audio.visible { display: block; }
+
+  .msg {
+    font-size: 12px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    display: none;
+  }
+  .msg.visible { display: block; }
+  .msg.success { background: #d4edda; color: #155724; }
+  .msg.error   { background: #f8d7da; color: #721c24; }
+  .msg.info    { background: #d1ecf1; color: #0c5460; }
+</style>
+</head>
+<body>
+<div class="recorder">
+
+  <div class="status-bar">
+    <div class="dot" id="dot"></div>
+    <span id="status-text">Ready to record</span>
+  </div>
+
+  <div class="timer" id="timer">0:00</div>
+
+  <div class="waveform" id="waveform"></div>
+
+  <audio id="audio-preview" controls></audio>
+
+  <div class="btn-row">
+    <button id="btn-record" onclick="toggleRecord()">
+      <span id="btn-icon">⏺</span>
+      <span id="btn-label">Record</span>
+    </button>
+    <button id="btn-send" onclick="sendAudio()" disabled>
+      <span id="send-icon">↑</span>
+      <span id="send-label">Send for Evaluation</span>
+    </button>
+    <button id="btn-clear" onclick="clearRecording()" disabled>✕ Clear</button>
+  </div>
+
+  <div class="msg" id="msg"></div>
+</div>
+
+<script>
+  // ── Config ─────────────────────────────────────────────────────────────
+  const BACKEND = "http://localhost:8000";
+  const NUM_BARS = 36;
+
+  // ── State ──────────────────────────────────────────────────────────────
+  let mediaRecorder = null;
+  let audioChunks   = [];
+  let audioBlob     = null;
+  let timerInterval = null;
+  let seconds       = 0;
+  let analyser      = null;
+  let animFrame     = null;
+  let audioCtx      = null;
+
+  // ── Build waveform bars ────────────────────────────────────────────────
+  const waveform = document.getElementById("waveform");
+  for (let i = 0; i < NUM_BARS; i++) {
+    const b = document.createElement("div");
+    b.className = "bar";
+    b.id = "bar-" + i;
+    waveform.appendChild(b);
+  }
+
+  // ── UI helpers ─────────────────────────────────────────────────────────
+  function setStatus(text, dotClass) {
+    document.getElementById("status-text").textContent = text;
+    const dot = document.getElementById("dot");
+    dot.className = "dot " + dotClass;
+  }
+
+  function showMsg(text, type) {
+    const el = document.getElementById("msg");
+    el.textContent = text;
+    el.className = "msg visible " + type;
+  }
+
+  function hideMsg() {
+    document.getElementById("msg").className = "msg";
+  }
+
+  function fmtTime(s) {
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }
+
+  // ── Waveform animation ─────────────────────────────────────────────────
+  function startWaveform(stream) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = audioCtx.createMediaStreamSource(stream);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 128;
+    src.connect(analyser);
+    const data = new Uint8Array(analyser.frequencyBinCount);
+
+    function draw() {
+      animFrame = requestAnimationFrame(draw);
+      analyser.getByteFrequencyData(data);
+      for (let i = 0; i < NUM_BARS; i++) {
+        const val = data[Math.floor(i * data.length / NUM_BARS)] / 255;
+        const h   = Math.max(3, Math.round(val * 40));
+        const bar = document.getElementById("bar-" + i);
+        bar.style.height = h + "px";
+        bar.className = "bar active";
+      }
+    }
+    draw();
+  }
+
+  function stopWaveform() {
+    if (animFrame) cancelAnimationFrame(animFrame);
+    if (audioCtx) { audioCtx.close(); audioCtx = null; }
+    for (let i = 0; i < NUM_BARS; i++) {
+      const bar = document.getElementById("bar-" + i);
+      bar.style.height = "3px";
+      bar.className = "bar";
+    }
+  }
+
+  // ── Record toggle ──────────────────────────────────────────────────────
+  async function toggleRecord() {
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+      stopRecording();
+    } else {
+      await startRecording();
+    }
+  }
+
+  async function startRecording() {
+    hideMsg();
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      audioChunks  = [];
+      mediaRecorder = new MediaRecorder(stream, { mimeType: "audio/webm" });
+
+      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+      mediaRecorder.onstop = () => {
+        audioBlob = new Blob(audioChunks, { type: "audio/webm" });
+        const url = URL.createObjectURL(audioBlob);
+        const audio = document.getElementById("audio-preview");
+        audio.src = url;
+        audio.className = "visible";
+        stream.getTracks().forEach(t => t.stop());
+        stopWaveform();
+        clearInterval(timerInterval);
+        setStatus(`Recording saved (${fmtTime(seconds)})`, "done");
+        document.getElementById("btn-send").disabled = false;
+        document.getElementById("btn-clear").disabled = false;
+        document.getElementById("btn-record").className = "";
+        document.getElementById("btn-label").textContent = "Re-record";
+        document.getElementById("btn-icon").textContent  = "⏺";
+        document.getElementById("timer").className = "timer";
+      };
+
+      mediaRecorder.start(100);
+      startWaveform(stream);
+
+      seconds = 0;
+      document.getElementById("timer").textContent = fmtTime(0);
+      document.getElementById("timer").className = "timer recording";
+      timerInterval = setInterval(() => {
+        seconds++;
+        document.getElementById("timer").textContent = fmtTime(seconds);
+        if (seconds >= 300) stopRecording(); // auto-stop at 5 min
+      }, 1000);
+
+      setStatus("Recording…", "recording");
+      document.getElementById("btn-record").className = "recording";
+      document.getElementById("btn-label").textContent = "Stop";
+      document.getElementById("btn-icon").textContent  = "⏹";
+      document.getElementById("btn-send").disabled = true;
+
+    } catch (err) {
+      showMsg("Microphone access denied. Please allow microphone in your browser settings.", "error");
+      console.error(err);
+    }
+  }
+
+  function stopRecording() {
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+      mediaRecorder.stop();
+    }
+  }
+
+  function clearRecording() {
+    audioBlob = null;
+    audioChunks = [];
+    const audio = document.getElementById("audio-preview");
+    audio.src = "";
+    audio.className = "";
+    document.getElementById("timer").textContent = "0:00";
+    document.getElementById("timer").className = "timer";
+    document.getElementById("btn-send").disabled = true;
+    document.getElementById("btn-clear").disabled = true;
+    document.getElementById("btn-label").textContent = "Record";
+    document.getElementById("btn-icon").textContent  = "⏺";
+    setStatus("Ready to record", "");
+    hideMsg();
+  }
+
+  // ── Send to backend ────────────────────────────────────────────────────
+  async function sendAudio() {
+    if (!audioBlob) { showMsg("Nothing recorded yet.", "error"); return; }
+
+    // Read config injected from parent page
+    const email   = window._candidateEmail   || "";
+    const context = window._recordingContext || "technical interview answer";
+    const apiBase = window._apiBase          || BACKEND;
+
+    if (!email) { showMsg("No candidate email set. Please log in first.", "error"); return; }
+
+    const sendBtn = document.getElementById("btn-send");
+    sendBtn.disabled = true;
+    sendBtn.className = "loading";
+    document.getElementById("send-label").textContent = "Sending…";
+    document.getElementById("send-icon").textContent  = "⏳";
+    showMsg("Transcribing and evaluating your answer… (this may take 30–60 seconds)", "info");
+
+    try {
+      const form = new FormData();
+      form.append("audio",           new File([audioBlob], "recording.webm", { type: "audio/webm" }));
+      form.append("candidate_email", email);
+      form.append("context",         context);
+
+      const resp = await fetch(apiBase + "/communication/evaluate-voice", {
+        method: "POST",
+        body: form,
+      });
+
+      if (!resp.ok) {
+        const err = await resp.json().catch(() => ({ detail: resp.statusText }));
+        throw new Error(err.detail || resp.statusText);
+      }
+
+      const result = await resp.json();
+
+      // Send result back to Streamlit parent via postMessage
+      window.parent.postMessage({ type: "voice_result", data: result }, "*");
+      showMsg(
+        `✓ Done! Overall score: ${result.overall_score?.toFixed(1) ?? "?"}/10 — See results above.`,
+        "success"
+      );
+
+    } catch (err) {
+      showMsg("Error: " + err.message, "error");
+      console.error(err);
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.className = "";
+      document.getElementById("send-label").textContent = "Send for Evaluation";
+      document.getElementById("send-icon").textContent  = "↑";
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "dsa_001",
+    "title": "Two Sum",
+    "difficulty": "easy",
+    "tags": ["arrays", "hash-map", "searching"],
+    "question": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. You may assume that each input would have exactly one solution, and you may not use the same element twice.",
+    "example": "Input: nums = [2,7,11,15], target = 9 → Output: [0,1]",
+    "hints": ["Consider using a hash map to store complements", "For each element x, check if target-x exists in the map"],
+    "rubric": "Optimal: O(n) time with hash map. Acceptable: O(n²) brute force. Evaluate correctness, edge cases (empty array, negative numbers), and code quality."
+  },
+  {
+    "id": "dsa_002",
+    "title": "Valid Parentheses",
+    "difficulty": "easy",
+    "tags": ["stack", "strings"],
+    "question": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. An input string is valid if open brackets are closed by the same type of brackets in the correct order.",
+    "example": "Input: s = '()[]{}' → Output: true",
+    "hints": ["Use a stack data structure", "Push open brackets, pop on closing brackets"],
+    "rubric": "Expects stack-based solution O(n). Check handling of mismatched types and unmatched brackets."
+  },
+  {
+    "id": "dsa_003",
+    "title": "Reverse Linked List",
+    "difficulty": "easy",
+    "tags": ["linked-list", "recursion"],
+    "question": "Given the head of a singly linked list, reverse the list, and return the reversed list.",
+    "example": "Input: head = [1,2,3,4,5] → Output: [5,4,3,2,1]",
+    "hints": ["Iterative: use prev, curr, next pointers", "Recursive: reverse rest, point head.next.next to head"],
+    "rubric": "Both iterative and recursive accepted. O(n) time, O(1) space for iterative preferred."
+  },
+  {
+    "id": "dsa_004",
+    "title": "Maximum Subarray (Kadane's)",
+    "difficulty": "easy",
+    "tags": ["arrays", "dynamic-programming"],
+    "question": "Given an integer array nums, find the subarray with the largest sum, and return its sum.",
+    "example": "Input: [-2,1,-3,4,-1,2,1,-5,4] → Output: 6 (subarray [4,-1,2,1])",
+    "hints": ["Kadane's algorithm: track current sum and maximum sum", "Reset current sum to 0 when it goes negative"],
+    "rubric": "Optimal: Kadane's O(n). Brute force O(n³) is insufficient for large inputs. Bonus: return actual subarray."
+  },
+  {
+    "id": "dsa_005",
+    "title": "Climbing Stairs",
+    "difficulty": "easy",
+    "tags": ["dynamic-programming", "fibonacci"],
+    "question": "You are climbing a staircase. It takes n steps to reach the top. Each time you can either climb 1 or 2 steps. In how many distinct ways can you climb to the top?",
+    "example": "Input: n = 3 → Output: 3",
+    "hints": ["This is similar to Fibonacci sequence", "dp[i] = dp[i-1] + dp[i-2]"],
+    "rubric": "DP or memoized recursion accepted. Fibonacci pattern recognition is key insight."
+  },
+  {
+    "id": "dsa_006",
+    "title": "Binary Search",
+    "difficulty": "easy",
+    "tags": ["arrays", "binary-search", "searching"],
+    "question": "Given an array of integers nums which is sorted in ascending order, and an integer target, write a function to search target in nums. If target exists, return its index. Otherwise, return -1.",
+    "example": "Input: nums = [-1,0,3,5,9,12], target = 9 → Output: 4",
+    "hints": ["Use left and right pointers", "Calculate mid = left + (right - left) / 2 to avoid overflow"],
+    "rubric": "Must be O(log n). Off-by-one errors in boundary conditions are common mistakes to check."
+  },
+  {
+    "id": "dsa_007",
+    "title": "Merge Two Sorted Lists",
+    "difficulty": "easy",
+    "tags": ["linked-list", "recursion", "sorting"],
+    "question": "You are given the heads of two sorted linked lists list1 and list2. Merge the two lists into one sorted list and return the head.",
+    "example": "Input: list1 = [1,2,4], list2 = [1,3,4] → Output: [1,1,2,3,4,4]",
+    "hints": ["Use a dummy head node", "Compare heads and advance the smaller pointer"],
+    "rubric": "O(m+n) iterative or recursive. Check null handling and merging logic."
+  },
+  {
+    "id": "dsa_008",
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "easy",
+    "tags": ["arrays", "greedy", "sliding-window"],
+    "question": "You are given an array prices where prices[i] is the price of a stock on the ith day. Return the maximum profit you can achieve by choosing a single day to buy and a later day to sell.",
+    "example": "Input: prices = [7,1,5,3,6,4] → Output: 5",
+    "hints": ["Track minimum price seen so far", "At each step, compute profit = current - min_price"],
+    "rubric": "O(n) greedy approach. Brute force O(n²) penalized. Edge case: descending prices → return 0."
+  },
+  {
+    "id": "dsa_009",
+    "title": "Intersection of Two Arrays",
+    "difficulty": "easy",
+    "tags": ["arrays", "hash-set", "sorting"],
+    "question": "Given two integer arrays nums1 and nums2, return an array of their intersection. Each element in the result must be unique.",
+    "example": "Input: nums1 = [1,2,2,1], nums2 = [2,2] → Output: [2]",
+    "hints": ["Use a set for O(1) lookup", "Convert both to sets and find intersection"],
+    "rubric": "O(n+m) using sets. Check uniqueness in output."
+  },
+  {
+    "id": "dsa_010",
+    "title": "Palindrome Number",
+    "difficulty": "easy",
+    "tags": ["math", "strings"],
+    "question": "Given an integer x, return true if x is a palindrome, and false otherwise. Follow-up: Could you solve it without converting the integer to a string?",
+    "example": "Input: x = 121 → Output: true",
+    "hints": ["Reverse only the second half of the number", "Negative numbers are never palindromes"],
+    "rubric": "String approach accepted. Bonus for math approach (reverse half). Edge: negative, multiples of 10."
+  },
+  {
+    "id": "dsa_011",
+    "title": "Merge Intervals",
+    "difficulty": "medium",
+    "tags": ["arrays", "sorting", "intervals"],
+    "question": "Given an array of intervals, merge all overlapping intervals and return an array of the non-overlapping intervals.",
+    "example": "Input: [[1,3],[2,6],[8,10],[15,18]] → Output: [[1,6],[8,10],[15,18]]",
+    "hints": ["Sort by start time first", "Merge if current start <= previous end"],
+    "rubric": "O(n log n) due to sorting. Check edge cases: single interval, all overlapping, no overlapping."
+  },
+  {
+    "id": "dsa_012",
+    "title": "LRU Cache",
+    "difficulty": "medium",
+    "tags": ["design", "hash-map", "doubly-linked-list"],
+    "question": "Design a data structure that follows the Least Recently Used (LRU) cache eviction policy. Implement LRUCache with get and put methods both O(1).",
+    "example": "LRUCache(2) → put(1,1) → put(2,2) → get(1)=1 → put(3,3) → get(2)=-1",
+    "hints": ["Combine HashMap + Doubly Linked List", "Move accessed node to front on get/put"],
+    "rubric": "O(1) for both operations required. Python OrderedDict is acceptable. Evaluate design reasoning."
+  },
+  {
+    "id": "dsa_013",
+    "title": "Number of Islands",
+    "difficulty": "medium",
+    "tags": ["graphs", "BFS", "DFS", "matrix"],
+    "question": "Given an m×n 2D binary grid which represents a map of '1's (land) and '0's (water), return the number of islands.",
+    "example": "Grid with 3 separate '1' clusters → Output: 3",
+    "hints": ["DFS/BFS from each unvisited '1'", "Mark visited cells to avoid double-counting"],
+    "rubric": "O(m×n) BFS or DFS. Union-Find also accepted. Check boundary conditions and visited tracking."
+  },
+  {
+    "id": "dsa_014",
+    "title": "Coin Change",
+    "difficulty": "medium",
+    "tags": ["dynamic-programming", "BFS"],
+    "question": "You are given an integer array coins representing coin denominations and an integer amount. Return the fewest number of coins needed to make up that amount, or -1 if impossible.",
+    "example": "coins = [1,5,11], amount = 15 → Output: 3 (5+5+5? No: 11+1+1+1+1 = 5 or 5+5+5=3)",
+    "hints": ["Bottom-up DP: dp[i] = min(dp[i], dp[i-coin]+1)", "Initialize dp array with amount+1 as infinity"],
+    "rubric": "O(amount × coins) DP. Greedy does NOT work for all cases. Check unreachable amount edge case."
+  },
+  {
+    "id": "dsa_015",
+    "title": "Word Break",
+    "difficulty": "medium",
+    "tags": ["dynamic-programming", "strings", "trie"],
+    "question": "Given a string s and a dictionary of strings wordDict, return true if s can be segmented into a space-separated sequence of one or more dictionary words.",
+    "example": "s = 'leetcode', wordDict = ['leet','code'] → Output: true",
+    "hints": ["DP: dp[i] = true if s[0:i] can be segmented", "For each i, check all j < i if dp[j] and s[j:i] in dict"],
+    "rubric": "O(n²) DP or memoized recursion. Trie optimization O(n²) bonus. Check prefix/suffix edge cases."
+  },
+  {
+    "id": "dsa_016",
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "medium",
+    "tags": ["sliding-window", "strings", "hash-map"],
+    "question": "Given a string s, find the length of the longest substring without repeating characters.",
+    "example": "Input: s = 'abcabcbb' → Output: 3 ('abc')",
+    "hints": ["Use sliding window with two pointers", "HashMap stores last seen index of each character"],
+    "rubric": "O(n) sliding window. Check single char, all unique, all same char edge cases."
+  },
+  {
+    "id": "dsa_017",
+    "title": "Group Anagrams",
+    "difficulty": "medium",
+    "tags": ["arrays", "hash-map", "strings", "sorting"],
+    "question": "Given an array of strings strs, group the anagrams together. You can return the answer in any order.",
+    "example": "Input: ['eat','tea','tan','ate','nat','bat'] → Output: [['bat'],['nat','tan'],['ate','eat','tea']]",
+    "hints": ["Sort each string as the key", "Or use character frequency count as key"],
+    "rubric": "O(n·k·log k) with sorting key. O(n·k) with frequency key. Check empty input, single chars."
+  },
+  {
+    "id": "dsa_018",
+    "title": "Product of Array Except Self",
+    "difficulty": "medium",
+    "tags": ["arrays", "prefix-suffix"],
+    "question": "Given an integer array nums, return an array answer such that answer[i] is equal to the product of all the elements of nums except nums[i]. Solve without using division.",
+    "example": "Input: [1,2,3,4] → Output: [24,12,8,6]",
+    "hints": ["Compute prefix products left-to-right", "Multiply by suffix products right-to-left"],
+    "rubric": "O(n) time, O(1) extra space (output array doesn't count). Division not allowed."
+  },
+  {
+    "id": "dsa_019",
+    "title": "Subsets",
+    "difficulty": "medium",
+    "tags": ["backtracking", "recursion", "bit-manipulation"],
+    "question": "Given an integer array nums of unique elements, return all possible subsets (the power set).",
+    "example": "Input: [1,2,3] → Output: [[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]",
+    "hints": ["Backtracking: choose/don't choose each element", "Bit manipulation: iterate 0 to 2^n"],
+    "rubric": "O(n·2^n) time and space. Both backtracking and iterative accepted. Check empty array."
+  },
+  {
+    "id": "dsa_020",
+    "title": "Top K Frequent Elements",
+    "difficulty": "medium",
+    "tags": ["arrays", "heap", "bucket-sort", "hash-map"],
+    "question": "Given an integer array nums and an integer k, return the k most frequent elements.",
+    "example": "Input: [1,1,1,2,2,3], k=2 → Output: [1,2]",
+    "hints": ["Count frequencies with hash map", "Use min-heap of size k or bucket sort for O(n)"],
+    "rubric": "O(n log k) with heap. O(n) with bucket sort (bonus). Bonus for explaining time complexity trade-offs."
+  },
+  {
+    "id": "dsa_021",
+    "title": "Longest Palindromic Substring",
+    "difficulty": "medium",
+    "tags": ["strings", "dynamic-programming", "expand-around-center"],
+    "question": "Given a string s, return the longest palindromic substring in s.",
+    "example": "Input: 'babad' → Output: 'bab' or 'aba'",
+    "hints": ["Expand around center for each character", "Consider both odd and even length palindromes"],
+    "rubric": "O(n²) expand-around-center. O(n) Manacher's algorithm is bonus. Check single char, all same."
+  },
+  {
+    "id": "dsa_022",
+    "title": "Binary Tree Level Order Traversal",
+    "difficulty": "medium",
+    "tags": ["trees", "BFS", "queues"],
+    "question": "Given the root of a binary tree, return the level order traversal of its nodes' values (left to right, level by level).",
+    "example": "Tree [3,9,20,null,null,15,7] → Output: [[3],[9,20],[15,7]]",
+    "hints": ["Use a queue for BFS", "Track level size to separate levels"],
+    "rubric": "O(n) BFS. Check null root, single node, unbalanced tree."
+  },
+  {
+    "id": "dsa_023",
+    "title": "Validate Binary Search Tree",
+    "difficulty": "medium",
+    "tags": ["trees", "DFS", "recursion"],
+    "question": "Given the root of a binary tree, determine if it is a valid binary search tree (BST).",
+    "example": "Tree [2,1,3] → true. Tree [5,1,4,null,null,3,6] → false",
+    "hints": ["Pass min and max bounds through recursion", "In-order traversal should yield sorted sequence"],
+    "rubric": "O(n) with bounds checking. Common mistake: only checking immediate children."
+  },
+  {
+    "id": "dsa_024",
+    "title": "Course Schedule (Cycle Detection)",
+    "difficulty": "medium",
+    "tags": ["graphs", "topological-sort", "DFS", "BFS"],
+    "question": "There are numCourses courses. Given an array prerequisites where [a,b] means you must take course b first, determine if you can finish all courses.",
+    "example": "numCourses=2, prerequisites=[[1,0]] → true. [[1,0],[0,1]] → false",
+    "hints": ["Model as directed graph, detect cycle", "Topological sort (Kahn's) or DFS with 3-state coloring"],
+    "rubric": "O(V+E). Both DFS cycle detection and BFS topological sort accepted."
+  },
+  {
+    "id": "dsa_025",
+    "title": "Search in Rotated Sorted Array",
+    "difficulty": "medium",
+    "tags": ["arrays", "binary-search"],
+    "question": "Given a rotated sorted array nums and an integer target, return the index of target or -1 if not found. Must be O(log n).",
+    "example": "nums = [4,5,6,7,0,1,2], target = 0 → Output: 4",
+    "hints": ["Determine which half is sorted", "Binary search on the sorted half, recurse on other"],
+    "rubric": "O(log n) required. Check single element, not found, target at pivot."
+  },
+  {
+    "id": "dsa_026",
+    "title": "Kth Largest Element in Array",
+    "difficulty": "medium",
+    "tags": ["arrays", "heap", "quickselect"],
+    "question": "Given an integer array nums and an integer k, return the kth largest element in the array.",
+    "example": "Input: [3,2,1,5,6,4], k=2 → Output: 5",
+    "hints": ["Min-heap of size k: O(n log k)", "QuickSelect average O(n), worst O(n²)"],
+    "rubric": "Heap O(n log k) or QuickSelect. Sorting O(n log n) is acceptable but not optimal."
+  },
+  {
+    "id": "dsa_027",
+    "title": "3Sum",
+    "difficulty": "medium",
+    "tags": ["arrays", "two-pointers", "sorting"],
+    "question": "Given an integer array nums, return all triplets [nums[i], nums[j], nums[k]] such that i≠j≠k and nums[i]+nums[j]+nums[k]=0. The solution must not contain duplicates.",
+    "example": "Input: [-1,0,1,2,-1,-4] → Output: [[-1,-1,2],[-1,0,1]]",
+    "hints": ["Sort array first", "For each element, use two-pointer on the rest"],
+    "rubric": "O(n²) two-pointer. Careful duplicate skipping logic is key."
+  },
+  {
+    "id": "dsa_028",
+    "title": "Jump Game",
+    "difficulty": "medium",
+    "tags": ["arrays", "greedy"],
+    "question": "You are given an array nums where nums[i] is the maximum jump length from position i. Determine if you can reach the last index.",
+    "example": "Input: [2,3,1,1,4] → true. [3,2,1,0,4] → false",
+    "hints": ["Track furthest reachable index", "Greedy: update max reach at each step"],
+    "rubric": "O(n) greedy. Common mistake: thinking DP is required."
+  },
+  {
+    "id": "dsa_029",
+    "title": "Minimum Window Substring",
+    "difficulty": "hard",
+    "tags": ["sliding-window", "strings", "hash-map"],
+    "question": "Given strings s and t, return the minimum window substring of s such that every character in t is included. If no such substring exists, return ''.",
+    "example": "s='ADOBECODEBANC', t='ABC' → Output: 'BANC'",
+    "hints": ["Sliding window with character frequency counts", "Expand right, contract left when valid window found"],
+    "rubric": "O(|s| + |t|). Check t larger than s, repeated chars in t, all same chars."
+  },
+  {
+    "id": "dsa_030",
+    "title": "Serialize and Deserialize Binary Tree",
+    "difficulty": "hard",
+    "tags": ["trees", "BFS", "DFS", "design"],
+    "question": "Design an algorithm to serialize and deserialize a binary tree. There is no restriction on how your serialization/deserialization algorithm should work.",
+    "example": "Tree [1,2,3,null,null,4,5] → '1,2,3,null,null,4,5' → reconstructed tree",
+    "hints": ["BFS level-order with null markers", "DFS preorder with sentinel for null"],
+    "rubric": "Correctness of round-trip. Both BFS and DFS approaches accepted. O(n) time and space."
+  },
+  {
+    "id": "dsa_031",
+    "title": "Trapping Rain Water",
+    "difficulty": "hard",
+    "tags": ["arrays", "two-pointers", "stack", "dynamic-programming"],
+    "question": "Given n non-negative integers representing an elevation map, compute how much water it can trap after raining.",
+    "example": "Input: [0,1,0,2,1,0,1,3,2,1,2,1] → Output: 6",
+    "hints": ["Two-pointer: track left_max and right_max", "Water at i = min(left_max, right_max) - height[i]"],
+    "rubric": "O(n) two-pointer or O(n) with prefix max arrays. Stack approach also O(n)."
+  },
+  {
+    "id": "dsa_032",
+    "title": "Word Ladder",
+    "difficulty": "hard",
+    "tags": ["graphs", "BFS", "strings"],
+    "question": "Given two words beginWord and endWord and a dictionary wordList, return the number of words in the shortest transformation sequence from beginWord to endWord.",
+    "example": "'hit' → 'cog' with ['hot','dot','dog','lot','log','cog'] → Output: 5",
+    "hints": ["BFS treats each word as a graph node", "Generate all one-letter mutations, check in wordSet"],
+    "rubric": "O(m² × n) where m=word length, n=wordList size. Bidirectional BFS is bonus optimization."
+  },
+  {
+    "id": "dsa_033",
+    "title": "Median of Two Sorted Arrays",
+    "difficulty": "hard",
+    "tags": ["arrays", "binary-search", "divide-and-conquer"],
+    "question": "Given two sorted arrays nums1 and nums2 of size m and n, return the median of the two sorted arrays. Must be O(log(m+n)).",
+    "example": "nums1=[1,3], nums2=[2] → 2.0. nums1=[1,2], nums2=[3,4] → 2.5",
+    "hints": ["Binary search on partition of smaller array", "Ensure left partition ≤ right partition across both arrays"],
+    "rubric": "O(log(min(m,n))) binary search. Naive merge O(m+n) is not full marks."
+  },
+  {
+    "id": "dsa_034",
+    "title": "Longest Increasing Subsequence",
+    "difficulty": "medium",
+    "tags": ["dynamic-programming", "binary-search", "arrays"],
+    "question": "Given an integer array nums, return the length of the longest strictly increasing subsequence.",
+    "example": "Input: [10,9,2,5,3,7,101,18] → Output: 4",
+    "hints": ["DP: O(n²) standard approach", "Binary search + patience sort: O(n log n)"],
+    "rubric": "O(n²) DP is baseline. O(n log n) with binary search is excellent. LIS reconstruction is bonus."
+  },
+  {
+    "id": "dsa_035",
+    "title": "Design Twitter",
+    "difficulty": "hard",
+    "tags": ["design", "heap", "hash-map", "linked-list"],
+    "question": "Design a simplified version of Twitter. Implement: postTweet, getNewsFeed (10 most recent), follow, unfollow.",
+    "example": "user1 follows user2; user1.getNewsFeed() includes user2's tweets",
+    "hints": ["Each user stores tweet list and follower set", "getNewsFeed: merge k sorted lists using min-heap"],
+    "rubric": "Correct merge of timelines. O(n log k) for getNewsFeed. Evaluate system design thinking."
+  },
+  {
+    "id": "dsa_036",
+    "title": "Alien Dictionary",
+    "difficulty": "hard",
+    "tags": ["graphs", "topological-sort", "strings"],
+    "question": "Given a list of words sorted in the alien language, derive the order of characters in the alien alphabet.",
+    "example": "['wrt','wrf','er','ett','rftt'] → 'wertf'",
+    "hints": ["Compare adjacent words to extract ordering constraints", "Topological sort on the constraint graph"],
+    "rubric": "O(C) where C=total characters. Detect cycles (invalid input). Handle edge cases."
+  },
+  {
+    "id": "dsa_037",
+    "title": "Regular Expression Matching",
+    "difficulty": "hard",
+    "tags": ["strings", "dynamic-programming", "recursion"],
+    "question": "Given an input string s and a pattern p, implement regular expression matching with '.' (any char) and '*' (zero or more of preceding element).",
+    "example": "s='aa', p='a*' → true. s='ab', p='.*' → true",
+    "hints": ["DP table dp[i][j]: does s[:i] match p[:j]?", "Handle '*' as zero or more of previous char"],
+    "rubric": "O(mn) DP. Recursion with memoization accepted. Very tricky edge cases with '*'."
+  },
+  {
+    "id": "dsa_038",
+    "title": "Sliding Window Maximum",
+    "difficulty": "hard",
+    "tags": ["sliding-window", "deque", "arrays"],
+    "question": "Given an integer array nums and a sliding window size k, return an array of the maximum values in each window.",
+    "example": "nums=[1,3,-1,-3,5,3,6,7], k=3 → Output: [3,3,5,5,6,7]",
+    "hints": ["Monotonic deque: maintain decreasing order", "Pop elements outside window, pop smaller elements from back"],
+    "rubric": "O(n) deque approach. O(nk) brute force is unacceptable for large inputs."
+  },
+  {
+    "id": "dsa_039",
+    "title": "Edit Distance",
+    "difficulty": "hard",
+    "tags": ["strings", "dynamic-programming"],
+    "question": "Given two strings word1 and word2, return the minimum number of operations (insert, delete, replace) required to convert word1 to word2.",
+    "example": "word1='horse', word2='ros' → Output: 3",
+    "hints": ["dp[i][j] = edit distance between word1[:i] and word2[:j]", "If chars match: dp[i][j]=dp[i-1][j-1], else 1+min(insert,delete,replace)"],
+    "rubric": "O(mn) classic DP. Space optimization to O(min(m,n)) is bonus. Reconstruct edit sequence is bonus."
+  },
+  {
+    "id": "dsa_040",
+    "title": "N-Queens",
+    "difficulty": "hard",
+    "tags": ["backtracking", "recursion"],
+    "question": "The n-queens puzzle is the problem of placing n queens on an n×n chessboard such that no two queens attack each other. Return all distinct solutions.",
+    "example": "n=4 → Output: 2 solutions",
+    "hints": ["Backtrack row by row", "Track columns, diagonals, and anti-diagonals attacked"],
+    "rubric": "O(n!) backtracking. Using sets for O(1) conflict check preferred over O(n) scan."
+  },
+  {
+    "id": "dsa_041",
+    "title": "Implement Trie (Prefix Tree)",
+    "difficulty": "medium",
+    "tags": ["trie", "design", "strings"],
+    "question": "Implement a trie with insert, search, and startsWith methods.",
+    "example": "trie.insert('apple'); trie.search('apple')=true; trie.startsWith('app')=true",
+    "hints": ["Each TrieNode has children dict and is_end flag", "Traverse character by character"],
+    "rubric": "O(m) per operation where m=key length. Check empty string, single char."
+  },
+  {
+    "id": "dsa_042",
+    "title": "Find Median from Data Stream",
+    "difficulty": "hard",
+    "tags": ["heap", "design", "sorting"],
+    "question": "Design a data structure that supports addNum and findMedian operations on a data stream.",
+    "example": "addNum(1), addNum(2), findMedian()=1.5, addNum(3), findMedian()=2",
+    "hints": ["Two heaps: max-heap for lower half, min-heap for upper half", "Balance heaps to maintain size difference ≤ 1"],
+    "rubric": "O(log n) addNum, O(1) findMedian. Heap balancing logic is the crux."
+  },
+  {
+    "id": "dsa_043",
+    "title": "Lowest Common Ancestor of BST",
+    "difficulty": "easy",
+    "tags": ["trees", "BST", "recursion"],
+    "question": "Given a BST and two nodes p and q, find their lowest common ancestor.",
+    "example": "BST rooted at 6, p=2, q=8 → LCA=6",
+    "hints": ["If both < root, go left; if both > root, go right; else root is LCA"],
+    "rubric": "O(h) where h=height. Iterative or recursive. Distinguish BST LCA from general binary tree LCA."
+  },
+  {
+    "id": "dsa_044",
+    "title": "Rotting Oranges",
+    "difficulty": "medium",
+    "tags": ["graphs", "BFS", "matrix"],
+    "question": "In a grid, 0=empty, 1=fresh orange, 2=rotten orange. Each minute, rotten oranges infect adjacent fresh ones. Return minimum minutes for all oranges to rot, or -1.",
+    "example": "Grid [[2,1,1],[1,1,0],[0,1,1]] → Output: 4",
+    "hints": ["Multi-source BFS starting from all rotten oranges", "Track fresh orange count to detect impossible case"],
+    "rubric": "O(m×n) multi-source BFS. Check if unreachable fresh oranges exist."
+  },
+  {
+    "id": "dsa_045",
+    "title": "Pacific Atlantic Water Flow",
+    "difficulty": "medium",
+    "tags": ["graphs", "DFS", "BFS", "matrix"],
+    "question": "Given an m×n matrix of heights, water flows to Pacific (top/left borders) or Atlantic (bottom/right borders) if height ≥ neighbor. Find cells that flow to both.",
+    "example": "5×5 matrix → cells reachable by both oceans",
+    "hints": ["Reverse BFS from each ocean border", "Find intersection of cells reachable by both"],
+    "rubric": "O(m×n) reverse BFS/DFS. Two boolean matrices to track reachability."
+  },
+  {
+    "id": "dsa_046",
+    "title": "Graph Valid Tree",
+    "difficulty": "medium",
+    "tags": ["graphs", "union-find", "DFS"],
+    "question": "Given n nodes and a list of edges, determine if the edges form a valid tree (connected, no cycles).",
+    "example": "n=5, edges=[[0,1],[0,2],[0,3],[1,4]] → true",
+    "hints": ["A tree has exactly n-1 edges and is connected", "Union-Find to detect cycles efficiently"],
+    "rubric": "O(n) Union-Find or O(n+e) DFS. Check both conditions: acyclic AND connected."
+  },
+  {
+    "id": "dsa_047",
+    "title": "Minimum Spanning Tree (Kruskal's)",
+    "difficulty": "medium",
+    "tags": ["graphs", "union-find", "greedy", "sorting"],
+    "question": "Given a weighted undirected graph, find the minimum spanning tree total weight.",
+    "example": "4 nodes, edges with weights → MST weight",
+    "hints": ["Sort edges by weight (greedy)", "Use Union-Find to add edge only if it doesn't form cycle"],
+    "rubric": "O(E log E) Kruskal's. Prim's O(E log V) also accepted. Explain MST properties."
+  },
+  {
+    "id": "dsa_048",
+    "title": "Shortest Path (Dijkstra's)",
+    "difficulty": "medium",
+    "tags": ["graphs", "heap", "shortest-path"],
+    "question": "Given a weighted directed graph and a source node, find the shortest path from source to all other nodes.",
+    "example": "5 nodes, weighted edges → distances array",
+    "hints": ["Use min-heap (priority queue) with (distance, node)", "Relax edges: if dist[u] + w < dist[v], update"],
+    "rubric": "O((V+E) log V) Dijkstra's. No negative weights. Explain why Dijkstra fails with negative edges."
+  },
+  {
+    "id": "dsa_049",
+    "title": "Knapsack Problem",
+    "difficulty": "medium",
+    "tags": ["dynamic-programming", "arrays"],
+    "question": "Given weights and values of n items and a bag of capacity W, find the maximum value that can be obtained.",
+    "example": "weights=[2,3,4,5], values=[3,4,5,6], W=8 → Output: 10",
+    "hints": ["dp[i][w] = max value using first i items with capacity w", "Either include item i or exclude it"],
+    "rubric": "O(nW) DP. Space optimize to O(W). 0-1 knapsack (each item once) vs unbounded knapsack."
+  },
+  {
+    "id": "dsa_050",
+    "title": "Decode Ways",
+    "difficulty": "medium",
+    "tags": ["dynamic-programming", "strings"],
+    "question": "A message containing letters A-Z is encoded as '1'-'26'. Given a string s of digits, return the number of ways to decode it.",
+    "example": "s='226' → 3 ('BZ','VF','BBF')",
+    "hints": ["DP similar to climbing stairs", "dp[i] depends on single digit and two-digit decoding"],
+    "rubric": "O(n) DP. Check leading zeros, '0' alone is invalid, '30' or '27+' are invalid two-digit."
+  },
+  {
+    "id": "dsa_051",
+    "title": "Unique Paths",
+    "difficulty": "medium",
+    "tags": ["dynamic-programming", "math", "arrays"],
+    "question": "A robot is on an m×n grid at top-left and can only move right or down. Count unique paths to bottom-right.",
+    "example": "m=3, n=7 → Output: 28",
+    "hints": ["dp[i][j] = dp[i-1][j] + dp[i][j-1]", "Math: C(m+n-2, m-1) combinatorics"],
+    "rubric": "O(mn) DP or O(min(m,n)) math formula. Explain combinatorics derivation for bonus."
+  },
+  {
+    "id": "dsa_052",
+    "title": "House Robber",
+    "difficulty": "medium",
+    "tags": ["dynamic-programming", "arrays"],
+    "question": "You are a robber. Adjacent houses cannot both be robbed. Given an array of money, return maximum money you can rob.",
+    "example": "Input: [2,7,9,3,1] → Output: 12 (2+9+1)",
+    "hints": ["dp[i] = max(dp[i-1], dp[i-2] + nums[i])", "Space optimize: track only two variables"],
+    "rubric": "O(n) DP with O(1) space. Classic DP problem; evaluate ability to see recurrence."
+  },
+  {
+    "id": "dsa_053",
+    "title": "Container With Most Water",
+    "difficulty": "medium",
+    "tags": ["arrays", "two-pointers", "greedy"],
+    "question": "Given n non-negative integers representing heights, find two lines that together with the x-axis forms a container with the most water.",
+    "example": "heights=[1,8,6,2,5,4,8,3,7] → Output: 49",
+    "hints": ["Two-pointer: start from both ends", "Move the shorter pointer inward (can't do better by moving taller)"],
+    "rubric": "O(n) two-pointer. Prove greedy correctness. Brute force O(n²) is not acceptable."
+  },
+  {
+    "id": "dsa_054",
+    "title": "Find All Anagrams in String",
+    "difficulty": "medium",
+    "tags": ["sliding-window", "strings", "hash-map"],
+    "question": "Given strings s and p, return all start indices of p's anagrams in s.",
+    "example": "s='cbaebabacd', p='abc' → Output: [0,6]",
+    "hints": ["Sliding window of size len(p)", "Compare character frequency dictionaries"],
+    "rubric": "O(n) sliding window. Using array of 26 ints instead of dict is O(1) comparison."
+  },
+  {
+    "id": "dsa_055",
+    "title": "Spiral Matrix",
+    "difficulty": "medium",
+    "tags": ["arrays", "matrix", "simulation"],
+    "question": "Given an m×n matrix, return all elements of the matrix in spiral order.",
+    "example": "[[1,2,3],[4,5,6],[7,8,9]] → [1,2,3,6,9,8,7,4,5]",
+    "hints": ["Maintain top, bottom, left, right boundaries", "Shrink boundaries after each direction"],
+    "rubric": "O(mn). Clean boundary update logic. Check single row, single column, 1×1 matrix."
+  },
+  {
+    "id": "dsa_056",
+    "title": "Invert Binary Tree",
+    "difficulty": "easy",
+    "tags": ["trees", "recursion", "BFS"],
+    "question": "Given the root of a binary tree, invert the tree, and return its root.",
+    "example": "Tree [4,2,7,1,3,6,9] → [4,7,2,9,6,3,1]",
+    "hints": ["Recursively swap left and right children", "BFS level-order also works"],
+    "rubric": "O(n). Recursive or iterative BFS/DFS. Simple problem; evaluate code clarity."
+  },
+  {
+    "id": "dsa_057",
+    "title": "Path Sum II",
+    "difficulty": "medium",
+    "tags": ["trees", "backtracking", "DFS"],
+    "question": "Given a binary tree and a target sum, return all root-to-leaf paths where the sum equals target.",
+    "example": "Tree with targetSum=22 → paths that sum to 22",
+    "hints": ["DFS with current path tracking", "Backtrack by removing last element after recursion"],
+    "rubric": "O(n²) worst case (for output). Clean backtracking with path copy at leaf."
+  },
+  {
+    "id": "dsa_058",
+    "title": "Construct BST from Preorder",
+    "difficulty": "medium",
+    "tags": ["trees", "BST", "recursion"],
+    "question": "Given an array of values in preorder, construct and return the corresponding BST.",
+    "example": "preorder=[8,5,1,7,10,12] → BST with root 8",
+    "hints": ["First element is root", "Elements < root go left, elements > root go right"],
+    "rubric": "O(n log n) average with BST insert. O(n) with bound-based recursion."
+  },
+  {
+    "id": "dsa_059",
+    "title": "Clone Graph",
+    "difficulty": "medium",
+    "tags": ["graphs", "DFS", "BFS", "hash-map"],
+    "question": "Given a reference to a node in a connected undirected graph, return a deep copy of the graph.",
+    "example": "Node with val 1 connected to nodes 2,4 → cloned graph",
+    "hints": ["Use a hashmap to track visited/cloned nodes", "DFS/BFS to traverse, create new nodes lazily"],
+    "rubric": "O(V+E). HashMap prevents infinite loops. Check single node with self-loop."
+  },
+  {
+    "id": "dsa_060",
+    "title": "Redundant Connection",
+    "difficulty": "medium",
+    "tags": ["graphs", "union-find"],
+    "question": "In an undirected graph that started as a tree, one edge was added creating a cycle. Find and return that edge.",
+    "example": "[[1,2],[1,3],[2,3]] → [2,3]",
+    "hints": ["Process edges with Union-Find", "Return the first edge that connects already-unioned nodes"],
+    "rubric": "O(n α(n)) Union-Find. Path compression + union by rank is optimal."
+  },
+  {
+    "id": "dsa_061",
+    "title": "Max Points on a Line",
+    "difficulty": "hard",
+    "tags": ["math", "hash-map", "geometry"],
+    "question": "Given an array of points, find the maximum number of points that lie on the same straight line.",
+    "example": "[[1,1],[2,2],[3,3]] → 3",
+    "hints": ["For each point, compute slope to all other points", "Use HashMap to count maximum collinear points"],
+    "rubric": "O(n²). Slope as reduced fraction to avoid floating point. Handle vertical lines and duplicates."
+  },
+  {
+    "id": "dsa_062",
+    "title": "K Closest Points to Origin",
+    "difficulty": "medium",
+    "tags": ["arrays", "heap", "sorting", "quickselect"],
+    "question": "Given an array of points, return the k closest to the origin (0,0). Order does not matter.",
+    "example": "points=[[1,3],[-2,2]], k=1 → [[-2,2]]",
+    "hints": ["Max-heap of size k: O(n log k)", "QuickSelect: O(n) average"],
+    "rubric": "Max-heap or QuickSelect. No need to sort. Distance is Euclidean (no sqrt needed for comparison)."
+  },
+  {
+    "id": "dsa_063",
+    "title": "Pow(x, n)",
+    "difficulty": "medium",
+    "tags": ["math", "recursion", "divide-and-conquer"],
+    "question": "Implement pow(x, n), which calculates x raised to the power n.",
+    "example": "pow(2.0, 10) → 1024.0. pow(2.0, -2) → 0.25",
+    "hints": ["Fast exponentiation: x^n = x^(n/2) * x^(n/2)", "Handle negative n and odd n"],
+    "rubric": "O(log n). Naive O(n) is wrong for large n. Handle n=0, x=0, negative n."
+  },
+  {
+    "id": "dsa_064",
+    "title": "Sqrt(x)",
+    "difficulty": "easy",
+    "tags": ["math", "binary-search"],
+    "question": "Given a non-negative integer x, return the square root of x rounded down to the nearest integer.",
+    "example": "x=8 → 2 (since sqrt(8)=2.82...)",
+    "hints": ["Binary search between 0 and x", "Find largest m where m*m <= x"],
+    "rubric": "O(log x) binary search. Newton's method also accepted. Overflow prevention."
+  },
+  {
+    "id": "dsa_065",
+    "title": "Number of 1 Bits",
+    "difficulty": "easy",
+    "tags": ["bit-manipulation"],
+    "question": "Write a function that takes an unsigned integer and returns the number of '1' bits (Hamming weight).",
+    "example": "n=00000000000000000000000000001011 → 3",
+    "hints": ["n & (n-1) clears the lowest set bit", "Count iterations until n becomes 0"],
+    "rubric": "O(k) where k=number of set bits. Brian Kernighan's algorithm preferred."
+  },
+  {
+    "id": "dsa_066",
+    "title": "Missing Number",
+    "difficulty": "easy",
+    "tags": ["arrays", "math", "bit-manipulation"],
+    "question": "Given an array nums containing n distinct numbers in range [0,n], return the only missing number.",
+    "example": "nums=[3,0,1] → 2",
+    "hints": ["Sum formula: n*(n+1)/2 - sum(nums)", "XOR: XOR all indices and values"],
+    "rubric": "O(n) time, O(1) space. Multiple approaches valid; evaluate ability to explain XOR approach."
+  },
+  {
+    "id": "dsa_067",
+    "title": "Single Number",
+    "difficulty": "easy",
+    "tags": ["arrays", "bit-manipulation"],
+    "question": "Given a non-empty array of integers where every element appears twice except for one, find that single one.",
+    "example": "Input: [4,1,2,1,2] → Output: 4",
+    "hints": ["XOR of a number with itself is 0", "XOR all numbers; duplicates cancel out"],
+    "rubric": "O(n) time, O(1) space using XOR. Evaluate understanding of XOR properties."
+  },
+  {
+    "id": "dsa_068",
+    "title": "Reverse Bits",
+    "difficulty": "easy",
+    "tags": ["bit-manipulation"],
+    "question": "Reverse bits of a given 32-bit unsigned integer.",
+    "example": "n=43261596 → Output: 964176192",
+    "hints": ["Process bit by bit: shift result left, add LSB of n, shift n right", "Bit mask and shift operations"],
+    "rubric": "O(32) = O(1). Byte cache optimization O(1) with preprocessing is bonus."
+  },
+  {
+    "id": "dsa_069",
+    "title": "Count Primes",
+    "difficulty": "medium",
+    "tags": ["math", "sieve"],
+    "question": "Given an integer n, return the number of prime numbers that are strictly less than n.",
+    "example": "n=10 → 4 (2,3,5,7)",
+    "hints": ["Sieve of Eratosthenes: mark multiples of each prime as composite", "Iterate up to sqrt(n)"],
+    "rubric": "O(n log log n) Sieve. Naive O(n sqrt n) is too slow for large n."
+  },
+  {
+    "id": "dsa_070",
+    "title": "Maximum Product Subarray",
+    "difficulty": "medium",
+    "tags": ["arrays", "dynamic-programming"],
+    "question": "Given an integer array nums, find a subarray that has the largest product and return the product.",
+    "example": "Input: [2,3,-2,4] → Output: 6 ([2,3])",
+    "hints": ["Track both max and min product (negative × negative = positive)", "Update max and min at each step"],
+    "rubric": "O(n) DP tracking both max and min. Tricky with zeroes and negative numbers."
+  },
+  {
+    "id": "dsa_071",
+    "title": "Flatten Nested List Iterator",
+    "difficulty": "medium",
+    "tags": ["design", "stack", "recursion"],
+    "question": "Implement an iterator to flatten a nested list of integers. Implement hasNext() and next().",
+    "example": "nestedList=[[1,1],2,[1,1]] → 1,1,2,1,1",
+    "hints": ["Stack-based: push items in reverse, flatten lazily", "Recursive pre-processing also valid"],
+    "rubric": "O(n) amortized. Lazy evaluation with stack is preferred over eager pre-flattening."
+  },
+  {
+    "id": "dsa_072",
+    "title": "Implement Queue Using Stacks",
+    "difficulty": "easy",
+    "tags": ["design", "stack", "queue"],
+    "question": "Implement a first-in-first-out queue using only two stacks. Implement push, pop, peek, empty.",
+    "example": "push(1),push(2),peek()=1,pop()=1,empty()=false",
+    "hints": ["Input stack and output stack", "Transfer all elements when output stack is empty"],
+    "rubric": "O(1) amortized for all ops. Understand lazy transfer vs eager transfer trade-offs."
+  },
+  {
+    "id": "dsa_073",
+    "title": "Implement Stack Using Queues",
+    "difficulty": "easy",
+    "tags": ["design", "stack", "queue"],
+    "question": "Implement a last-in-first-out stack using only two queues. Implement push, pop, top, empty.",
+    "example": "push(1),push(2),top()=2,pop()=2,empty()=false",
+    "hints": ["After each push, rotate queue so new element is at front", "Single queue approach: rotate n-1 elements"],
+    "rubric": "O(n) push or O(n) pop. Single queue solution is elegant. Understand FIFO/LIFO duality."
+  },
+  {
+    "id": "dsa_074",
+    "title": "Min Stack",
+    "difficulty": "medium",
+    "tags": ["design", "stack"],
+    "question": "Design a stack that supports push, pop, top, and retrieving the minimum element in constant time.",
+    "example": "push(-2),push(0),push(-3),getMin()=-3,pop(),top()=0,getMin()=-2",
+    "hints": ["Auxiliary min-stack: push current min alongside each element", "Or store (val, current_min) pairs"],
+    "rubric": "O(1) for all ops. Two-stack approach or single stack with pairs. Check getMin after pop."
+  },
+  {
+    "id": "dsa_075",
+    "title": "Daily Temperatures",
+    "difficulty": "medium",
+    "tags": ["stack", "arrays", "monotonic-stack"],
+    "question": "Given an array of daily temperatures, return an array where answer[i] is the number of days until a warmer temperature. If there is no future warmer day, put 0.",
+    "example": "[73,74,75,71,69,72,76,73] → [1,1,4,2,1,1,0,0]",
+    "hints": ["Monotonic decreasing stack of indices", "When current temp > stack top, pop and compute days"],
+    "rubric": "O(n) with monotonic stack. Each element pushed and popped at most once."
+  },
+  {
+    "id": "dsa_076",
+    "title": "Next Greater Element",
+    "difficulty": "easy",
+    "tags": ["stack", "arrays", "monotonic-stack"],
+    "question": "Given two arrays nums1 (subset of nums2), for each element in nums1, find the next greater element in nums2.",
+    "example": "nums1=[4,1,2], nums2=[1,3,4,2] → [-1,3,-1]",
+    "hints": ["Process nums2 with monotonic stack", "Store in hashmap: element → next greater"],
+    "rubric": "O(n+m). Monotonic stack for next greater, hashmap for lookup."
+  },
+  {
+    "id": "dsa_077",
+    "title": "Largest Rectangle in Histogram",
+    "difficulty": "hard",
+    "tags": ["stack", "arrays", "monotonic-stack"],
+    "question": "Given an array of integers heights representing a histogram, return the area of the largest rectangle in the histogram.",
+    "example": "heights=[2,1,5,6,2,3] → Output: 10",
+    "hints": ["Monotonic increasing stack", "When height decreases, calculate areas for all taller bars"],
+    "rubric": "O(n) monotonic stack. Add sentinel 0 at end to flush remaining elements."
+  },
+  {
+    "id": "dsa_078",
+    "title": "Evaluate Reverse Polish Notation",
+    "difficulty": "medium",
+    "tags": ["stack", "math"],
+    "question": "Evaluate the value of an arithmetic expression in Reverse Polish Notation (postfix).",
+    "example": "tokens=['2','1','+','3','*'] → 9",
+    "hints": ["Push numbers to stack", "On operator, pop two operands and push result"],
+    "rubric": "O(n). Integer division truncates toward zero. Handle negative numbers."
+  },
+  {
+    "id": "dsa_079",
+    "title": "Decode String",
+    "difficulty": "medium",
+    "tags": ["stack", "strings", "recursion"],
+    "question": "Given an encoded string, return its decoded string. Format: k[encoded_string] means repeat encoded_string k times.",
+    "example": "'3[a]2[bc]' → 'aaabcbc'. '3[a2[c]]' → 'accaccacc'",
+    "hints": ["Stack-based: push multiplier and current string on '['", "On ']', pop and repeat current string"],
+    "rubric": "O(n×k) where k=max multiplier. Recursive parsing also accepted. Handle nested brackets."
+  },
+  {
+    "id": "dsa_080",
+    "title": "Diameter of Binary Tree",
+    "difficulty": "easy",
+    "tags": ["trees", "DFS"],
+    "question": "Given the root of a binary tree, return the length of the diameter (longest path between any two nodes).",
+    "example": "Tree [1,2,3,4,5] → diameter = 3",
+    "hints": ["Diameter through node = left depth + right depth", "Track global maximum during DFS"],
+    "rubric": "O(n) DFS. Common mistake: confusing diameter with depth. Diameter may not pass through root."
+  },
+  {
+    "id": "dsa_081",
+    "title": "Symmetric Tree",
+    "difficulty": "easy",
+    "tags": ["trees", "recursion", "BFS"],
+    "question": "Given the root of a binary tree, check whether it is a mirror of itself.",
+    "example": "Tree [1,2,2,3,4,4,3] → true. [1,2,2,null,3,null,3] → false",
+    "hints": ["Compare left.left with right.right and left.right with right.left", "BFS with paired queue also works"],
+    "rubric": "O(n) recursive or iterative. Check null symmetry carefully."
+  },
+  {
+    "id": "dsa_082",
+    "title": "Count Complete Tree Nodes",
+    "difficulty": "easy",
+    "tags": ["trees", "binary-search"],
+    "question": "Given the root of a complete binary tree, return the number of nodes. Aim for better than O(n).",
+    "example": "Complete tree with 6 nodes → Output: 6",
+    "hints": ["Compare left and right subtree heights", "If equal, left subtree is perfect: count = 2^h - 1 + recurse right"],
+    "rubric": "O(log²n). Naive O(n) not ideal. Explain how completeness enables optimization."
+  },
+  {
+    "id": "dsa_083",
+    "title": "All Nodes Distance K in Binary Tree",
+    "difficulty": "medium",
+    "tags": ["trees", "BFS", "DFS"],
+    "question": "Given a binary tree, a target node, and a value k, return a list of all node values at distance k from the target.",
+    "example": "Tree [3,5,1,6,2,0,8], target=5, k=2 → [7,4,1]",
+    "hints": ["Build parent pointers or undirected graph from tree", "BFS from target node for k steps"],
+    "rubric": "O(n). Two approaches: DFS to build parent map then BFS, or DFS with distance tracking."
+  },
+  {
+    "id": "dsa_084",
+    "title": "Binary Tree Maximum Path Sum",
+    "difficulty": "hard",
+    "tags": ["trees", "DFS"],
+    "question": "A path in a binary tree is a sequence of nodes where each pair of adjacent nodes has an edge. Return the maximum path sum.",
+    "example": "Tree [-10,9,20,null,null,15,7] → Output: 42 (15+20+7)",
+    "hints": ["At each node: max path through = node + max(left,0) + max(right,0)", "Return only one branch for parent"],
+    "rubric": "O(n). Distinguish between max sum through node (used for global max) vs returned to parent."
+  },
+  {
+    "id": "dsa_085",
+    "title": "Recover Binary Search Tree",
+    "difficulty": "hard",
+    "tags": ["trees", "DFS", "Morris traversal"],
+    "question": "Two nodes in a BST are swapped. Recover the BST without changing its structure.",
+    "example": "BST with 3 and 1 swapped → recover to valid BST",
+    "hints": ["In-order traversal should be sorted; find the two out-of-order nodes", "Morris traversal for O(1) space"],
+    "rubric": "O(n) time, O(h) space standard. O(1) space Morris traversal is bonus."
+  },
+  {
+    "id": "dsa_086",
+    "title": "Find Duplicate Number",
+    "difficulty": "medium",
+    "tags": ["arrays", "two-pointers", "bit-manipulation"],
+    "question": "Given an array of n+1 integers where each integer is in range [1,n], find the one duplicate. No modification of array, O(1) extra space.",
+    "example": "nums=[1,3,4,2,2] → Output: 2",
+    "hints": ["Floyd's cycle detection: treat array as linked list", "slow/fast pointer meet inside cycle"],
+    "rubric": "O(n) Floyd's algorithm required for full marks. Binary search approach O(n log n) is partial credit."
+  },
+  {
+    "id": "dsa_087",
+    "title": "First Missing Positive",
+    "difficulty": "hard",
+    "tags": ["arrays", "in-place"],
+    "question": "Given an unsorted integer array, return the smallest missing positive integer. Must be O(n) time and O(1) space.",
+    "example": "Input: [1,2,0] → 3. [3,4,-1,1] → 2",
+    "hints": ["Place each number in its 'correct' index (nums[i] should be at index nums[i]-1)", "Then scan for first index where nums[i] != i+1"],
+    "rubric": "O(n) in-place index placement. Common interview trick: use array indices as hash."
+  },
+  {
+    "id": "dsa_088",
+    "title": "Longest Consecutive Sequence",
+    "difficulty": "medium",
+    "tags": ["arrays", "hash-set"],
+    "question": "Given an unsorted array of integers, return the length of the longest consecutive elements sequence in O(n).",
+    "example": "Input: [100,4,200,1,3,2] → Output: 4 (1,2,3,4)",
+    "hints": ["Use HashSet for O(1) lookup", "Only start counting from sequence start (num-1 not in set)"],
+    "rubric": "O(n) with HashSet. Each element visited at most twice."
+  },
+  {
+    "id": "dsa_089",
+    "title": "Task Scheduler",
+    "difficulty": "medium",
+    "tags": ["arrays", "greedy", "heap", "math"],
+    "question": "Given a list of CPU tasks and an integer n (cooldown), return the minimum intervals needed to finish all tasks.",
+    "example": "tasks=['A','A','A','B','B','B'], n=2 → Output: 8",
+    "hints": ["Math formula: intervals = max(task_count, (max_freq-1)*(n+1) + count_of_max_freq)", "Greedy: always schedule most frequent available task"],
+    "rubric": "O(n) math formula or greedy with heap. Explain idle slots concept."
+  },
+  {
+    "id": "dsa_090",
+    "title": "Partition Equal Subset Sum",
+    "difficulty": "medium",
+    "tags": ["dynamic-programming", "arrays"],
+    "question": "Given an integer array, determine if it can be partitioned into two subsets with equal sum.",
+    "example": "[1,5,11,5] → true (subsets [1,5,5] and [11])",
+    "hints": ["Target = total/2; dp[i] = can sum i be achieved?", "Process each number: for sum from target to num, dp[sum] |= dp[sum-num]"],
+    "rubric": "O(n×target) DP. Identify as 0/1 knapsack variant. Check odd total sum → impossible."
+  },
+  {
+    "id": "dsa_091",
+    "title": "Burst Balloons",
+    "difficulty": "hard",
+    "tags": ["dynamic-programming", "divide-and-conquer"],
+    "question": "Given n balloons with numbers, burst them in any order. Bursting balloon i gives nums[i-1]*nums[i]*nums[i+1] coins. Maximize coins.",
+    "example": "[3,1,5,8] → Output: 167",
+    "hints": ["Think about the LAST balloon to burst (interval DP)", "dp[l][r] = max coins from balloons between l and r"],
+    "rubric": "O(n³) interval DP. Key insight: consider last-burst instead of first-burst."
+  },
+  {
+    "id": "dsa_092",
+    "title": "Super Egg Drop",
+    "difficulty": "hard",
+    "tags": ["dynamic-programming", "binary-search", "math"],
+    "question": "Given k eggs and n floors, find minimum number of trials needed to determine the critical floor in worst case.",
+    "example": "k=1, n=2 → 2. k=2, n=6 → 3. k=3, n=14 → 4",
+    "hints": ["dp[m][k] = max floors testable with m moves and k eggs", "With m moves and k eggs: dp[m][k] = dp[m-1][k-1] + dp[m-1][k] + 1"],
+    "rubric": "O(k log n) DP + binary search. Classic hard DP; evaluate mathematical insight."
+  },
+  {
+    "id": "dsa_093",
+    "title": "Candy",
+    "difficulty": "hard",
+    "tags": ["arrays", "greedy"],
+    "question": "N children stand in a line with ratings. Each child must get at least 1 candy, and children with higher ratings than neighbors get more. Return minimum candies.",
+    "example": "ratings=[1,0,2] → 5 (2,1,2)",
+    "hints": ["Left pass: if rating[i] > rating[i-1], candies[i] = candies[i-1]+1", "Right pass: if rating[i] > rating[i+1], candies[i] = max(candies[i], candies[i+1]+1)"],
+    "rubric": "O(n) two-pass greedy. One-pass solution exists but is complex bonus."
+  },
+  {
+    "id": "dsa_094",
+    "title": "Wildcard Matching",
+    "difficulty": "hard",
+    "tags": ["strings", "dynamic-programming", "greedy"],
+    "question": "Given an input string s and a pattern p with '?' (any single char) and '*' (any sequence), implement wildcard matching.",
+    "example": "s='adceb', p='*a*b' → true",
+    "hints": ["DP similar to regex but simpler: '*' matches any sequence", "dp[i][j]: does s[:i] match p[:j]?"],
+    "rubric": "O(mn) DP. Distinguish from regex '.*' (regex is harder). Greedy O(m+n) is bonus."
+  },
+  {
+    "id": "dsa_095",
+    "title": "Minimum Number of Arrows to Burst Balloons",
+    "difficulty": "medium",
+    "tags": ["arrays", "greedy", "intervals", "sorting"],
+    "question": "Given balloon positions as intervals on x-axis, find minimum arrows to burst all balloons.",
+    "example": "[[10,16],[2,8],[1,6],[7,12]] → Output: 2",
+    "hints": ["Sort by end position", "Greedy: shoot at each balloon's end, skip all overlapping"],
+    "rubric": "O(n log n). Greedy correctness: shooting at end of leftmost balloon is always optimal."
+  },
+  {
+    "id": "dsa_096",
+    "title": "Gas Station",
+    "difficulty": "medium",
+    "tags": ["arrays", "greedy"],
+    "question": "There are n gas stations in a circle. Given gas[] and cost[], find the starting station index to complete the circuit, or -1.",
+    "example": "gas=[1,2,3,4,5], cost=[3,4,5,1,2] → Output: 3",
+    "hints": ["If total gas >= total cost, solution exists", "Start over when tank goes negative, new start is next station"],
+    "rubric": "O(n) greedy. Prove: if sum >= 0, the last valid start station is the answer."
+  },
+  {
+    "id": "dsa_097",
+    "title": "Meeting Rooms II",
+    "difficulty": "medium",
+    "tags": ["arrays", "heap", "greedy", "sorting"],
+    "question": "Given an array of meeting time intervals, find the minimum number of conference rooms required.",
+    "example": "[[0,30],[5,10],[15,20]] → 2",
+    "hints": ["Sort by start time", "Min-heap of end times: if earliest end <= current start, reuse room"],
+    "rubric": "O(n log n). Heap or two-pointer on sorted start/end arrays."
+  },
+  {
+    "id": "dsa_098",
+    "title": "Find K Pairs with Smallest Sums",
+    "difficulty": "medium",
+    "tags": ["arrays", "heap"],
+    "question": "Given two sorted integer arrays nums1 and nums2, return the k pairs (u,v) with the smallest sums.",
+    "example": "nums1=[1,7,11], nums2=[2,4,6], k=3 → [[1,2],[1,4],[1,6]]",
+    "hints": ["Min-heap initialized with (nums1[i]+nums2[0], i, 0) for all i", "Pop minimum, push next pair from same nums1 element"],
+    "rubric": "O(k log k). Efficient heap initialization: only add nums1[i] for i < k."
+  },
+  {
+    "id": "dsa_099",
+    "title": "Palindrome Partitioning",
+    "difficulty": "medium",
+    "tags": ["backtracking", "dynamic-programming", "strings"],
+    "question": "Given a string s, partition s such that every substring is a palindrome. Return all possible partitions.",
+    "example": "'aab' → [['a','a','b'],['aa','b']]",
+    "hints": ["Backtracking with palindrome check", "Precompute isPalindrome[i][j] with DP for speed"],
+    "rubric": "O(n × 2^n) backtracking. DP precomputation reduces palindrome checks to O(1)."
+  },
+  {
+    "id": "dsa_100",
+    "title": "Permutations",
+    "difficulty": "medium",
+    "tags": ["backtracking", "recursion", "arrays"],
+    "question": "Given an array nums of distinct integers, return all possible permutations.",
+    "example": "Input: [1,2,3] → 6 permutations",
+    "hints": ["Backtrack: at each step, swap current position with each remaining position", "Restore original order after recursion (backtrack step)"],
+    "rubric": "O(n × n!) time. Swap-in-place vs building new list approaches. Clean backtracking code."
+  }
+]

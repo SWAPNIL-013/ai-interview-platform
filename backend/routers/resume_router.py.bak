@@ -1,0 +1,88 @@
+"""
+routers/resume_router.py — Resume upload and analysis endpoints.
+
+POST /resume/upload  — parse + index resume into ChromaDB
+POST /resume/analyze — run lightweight RAG analysis against a JD
+"""
+
+from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Depends
+from sqlalchemy.orm import Session
+from loguru import logger
+
+from backend.db.database import get_db
+from backend.models.candidate import Candidate
+from backend.rag.resume_rag import index_resume, analyze_resume
+from backend.schemas.schemas import ResumeAnalyzeRequest, ResumeAnalyzeResponse, MessageResponse
+
+router = APIRouter(prefix="/resume", tags=["Resume Screening"])
+
+
+@router.post("/upload", response_model=MessageResponse)
+async def upload_resume(
+    file:            UploadFile = File(..., description="Resume file (PDF, DOCX, or TXT)"),
+    candidate_email: str        = Form(...),
+    db:              Session    = Depends(get_db),
+):
+    """
+    Upload and index a resume for a candidate.
+    - Parses the file into sections
+    - Embeds and stores in ChromaDB
+    - Updates candidate's resume_text in SQLite
+    """
+    # Validate candidate exists
+    candidate = db.query(Candidate).filter(Candidate.email == candidate_email).first()
+    if not candidate:
+        raise HTTPException(status_code=404, detail=f"Candidate {candidate_email} not found. Register first.")
+
+    # Validate file type
+    allowed_types = {"application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "text/plain"}
+    if file.content_type not in allowed_types and not file.filename.endswith((".pdf", ".docx", ".txt")):
+        raise HTTPException(status_code=400, detail="Unsupported file type. Use PDF, DOCX, or TXT.")
+
+    try:
+        file_bytes = await file.read()
+        chunks_count = index_resume(file_bytes, file.filename, candidate_email)
+
+        # Store raw text snapshot in SQLite for reference
+        from backend.utils.resume_parser import parse_resume_bytes
+        raw_text = parse_resume_bytes(file_bytes, file.filename)
+        candidate.resume_text = raw_text[:5000]  # store first 5000 chars
+        db.commit()
+
+        logger.info(f"Resume uploaded for {candidate_email}: {chunks_count} chunks indexed")
+        return MessageResponse(
+            message=f"Resume indexed successfully ({chunks_count} sections stored)",
+            data={"chunks_indexed": chunks_count, "candidate": candidate_email},
+        )
+
+    except Exception as e:
+        logger.error(f"Resume upload failed: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/analyze", response_model=ResumeAnalyzeResponse)
+async def analyze_resume_endpoint(
+    request: ResumeAnalyzeRequest,
+    db:      Session = Depends(get_db),
+):
+    """
+    Lightweight RAG resume screening:
+    1. Extract required skills from JD (LLM #1)
+    2. Retrieve top matching resume chunks from ChromaDB
+    3. LLM generates evidence-based skill match analysis (LLM #2)
+    """
+    # Validate candidate
+    candidate = db.query(Candidate).filter(Candidate.email == request.candidate_email).first()
+    if not candidate:
+        raise HTTPException(status_code=404, detail="Candidate not found.")
+
+    try:
+        result = analyze_resume(
+            jd_text=request.jd_text,
+            candidate_email=request.candidate_email,
+        )
+        return ResumeAnalyzeResponse(**result)
+
+    except Exception as e:
+        logger.error(f"Resume analysis failed: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
