@@ -15,12 +15,16 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     # ── Provider switch ────────────────────────────────────
-    # "openai" or "ollama"
+    # "openai" or "ollama" or "gemini"
     llm_provider: str = "ollama"
 
     # ── OpenAI settings ────────────────────────────────────
     openai_api_key: str = "sk-placeholder"
     openai_llm_model: str = "gpt-4o-mini"
+
+    # ── Google Gemini settings ─────────────────────────────
+    google_api_key: str = "placeholder"
+    google_llm_model: str = "gemini-2.0-flash"
 
     # ── Ollama settings ────────────────────────────────────
     ollama_base_url: str = "http://localhost:11434"
@@ -55,7 +59,13 @@ class Settings(BaseSettings):
     @property
     def active_llm_model(self) -> str:
         """Returns the model name for the active provider."""
-        return self.ollama_llm_model if self.llm_provider == "ollama" else self.openai_llm_model
+        if self.llm_provider == "ollama":
+            return self.ollama_llm_model
+        elif self.llm_provider == "openai":
+            return self.openai_llm_model
+        elif self.llm_provider == "gemini":
+            return self.google_llm_model
+        return self.ollama_llm_model
 
     @property
     def is_ollama(self) -> bool:
@@ -64,6 +74,10 @@ class Settings(BaseSettings):
     @property
     def is_openai(self) -> bool:
         return self.llm_provider.lower() == "openai"
+
+    @property
+    def is_gemini(self) -> bool:
+        return self.llm_provider.lower() == "gemini"
 
     model_config = SettingsConfigDict(
         env_file=".env",

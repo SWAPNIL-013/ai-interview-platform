@@ -749,7 +749,7 @@ elif page == "🎙️ Communication Eval":
         if question_text:
             st.markdown(
                 f'<div style="background:#f0f4ff;border-left:4px solid #667eea;'
-                f'padding:1rem 1.2rem;border-radius:8px;margin:0.8rem 0;font-size:1rem;">'
+                f'padding:1rem 1.2rem;border-radius:8px;margin:0.8rem 0;font-size:1rem;color:#2c3e50;">'
                 f'🎤 <b>Your Question:</b><br><br>{question_text}</div>',
                 unsafe_allow_html=True,
             )
@@ -765,7 +765,7 @@ elif page == "🎙️ Communication Eval":
             os.path.dirname(os.path.abspath(__file__)), "voice_recorder.html"
         )
         try:
-            with open(recorder_html_path, "r") as f:
+            with open(recorder_html_path, "r", encoding='utf-8') as f:
                 recorder_html = f.read()
         except FileNotFoundError:
             recorder_html = "<p style='color:red'>voice_recorder.html not found next to streamlit_app.py</p>"
@@ -798,7 +798,7 @@ window.addEventListener("message", function(e) {
 </script>
 """
         # Render the recorder + bridge
-        components.html(recorder_html + bridge_html, height=290, scrolling=False)
+        st.iframe(recorder_html + bridge_html, height=290)
 
         st.caption("🔒 Audio stays in your browser and is sent directly to your local backend — nothing goes to the cloud unless you use OpenAI Whisper.")
 
@@ -834,7 +834,7 @@ window.addEventListener("message", function(e) {
                 st.markdown("**📝 What we heard:**")
                 st.markdown(
                     f'<div style="background:#f8f9fa;border:1px solid #dee2e6;'
-                    f'padding:1rem;border-radius:8px;font-style:italic;margin-bottom:1rem;">'
+                    f'padding:1rem;border-radius:8px;font-style:italic;margin-bottom:1rem;color:#2c3e50;">'
                     f'"{transcript}"</div>',
                     unsafe_allow_html=True,
                 )

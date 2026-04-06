@@ -35,4 +35,4 @@ pandas
 # ── Utilities ─────────────────────────────────────────────
 tenacity               # retry logic
 loguru                 # structured logging
-# faster-whisper==1.0.3       # optional: local voice transcription (WHISPER_PROVIDER=local)
+faster-whisper      # optional: local voice transcription (WHISPER_PROVIDER=local)

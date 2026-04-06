@@ -12,6 +12,11 @@ TIMEOUTS:
     Ollama on CPU can take 90-180s for long answers.
     OLLAMA_TIMEOUT in .env controls this (default 180s).
     Prompts are trimmed to OLLAMA_MAX_TOKENS chars to prevent overruns.
+
+PROVIDERS:
+    - openai: GPT-4, GPT-4o, GPT-3.5-Turbo
+    - ollama: Local Llama, Mistral, etc.
+    - gemini: Google Gemini (2.0 Flash, Pro, etc.)
 """
 
 from typing import Literal, Optional, Union
@@ -22,24 +27,26 @@ from backend.config import get_settings
 
 settings = get_settings()
 
-LLMType = Union["ChatOpenAI", "ChatOllama"]  # type: ignore
+LLMType = Union["ChatOpenAI", "ChatOllama", "ChatGoogleGenerativeAI"]  # type: ignore
 
 
 def get_llm(
     temperature: float = 0.2,
-    provider: Optional[Literal["openai", "ollama"]] = None,
+    provider: Optional[Literal["openai", "ollama", "gemini"]] = None,
     model: Optional[str] = None,
 ) -> LLMType:
-    """Returns ChatOllama or ChatOpenAI based on LLM_PROVIDER in .env."""
+    """Returns ChatOllama, ChatOpenAI, or ChatGoogleGenerativeAI based on LLM_PROVIDER in .env."""
     active_provider = (provider or settings.llm_provider).lower()
     if active_provider == "ollama":
         return _get_ollama_llm(temperature=temperature, model=model)
     elif active_provider == "openai":
         return _get_openai_llm(temperature=temperature, model=model)
+    elif active_provider == "gemini":
+        return _get_gemini_llm(temperature=temperature, model=model)
     else:
         raise ValueError(
             f"Unknown LLM_PROVIDER: '{active_provider}'. "
-            "Set LLM_PROVIDER=ollama or LLM_PROVIDER=openai in .env"
+            "Set LLM_PROVIDER=ollama, ollama, or gemini in .env"
         )
 
 
@@ -80,6 +87,24 @@ def _get_openai_llm(temperature: float = 0.2, model: Optional[str] = None):
         temperature=temperature,
         timeout=60,
         max_retries=2,
+    )
+
+
+def _get_gemini_llm(temperature: float = 0.2, model: Optional[str] = None):
+    """Build ChatGoogleGenerativeAI instance for Google Gemini."""
+    try:
+        from langchain_google_genai import ChatGoogleGenerativeAI
+    except ImportError:
+        raise ImportError("Run: pip install langchain-google-genai")
+
+    model_name = model or settings.google_llm_model
+    logger.debug(f"LLM → Google Gemini | model={model_name} | temp={temperature}")
+
+    return ChatGoogleGenerativeAI(
+        model=model_name,
+        google_api_key=settings.google_api_key,
+        temperature=temperature,
+        timeout=60,
     )
 
 
